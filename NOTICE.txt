@@ -1,0 +1,32 @@
+RCraft in a browser: notices
+
+This folder is the browser edition of RCraft, built from the source in
+https://github.com/nu-stats/rcraft. RCraft is licensed MIT OR Apache-2.0 (the
+two LICENSE files here).
+
+R in the browser. The page loads webR 0.6.1 from webR's own public site,
+https://webr.r-wasm.org/v0.6.1/, at the time you use it. No file of webR or of
+R is kept in this repository. R is free software under the GNU General Public
+License, version 3 or later; webR's loader and scripts are MIT. Sources:
+  R:    https://cran.r-project.org/ (R 4.6.0)
+  webR: https://github.com/r-wasm/webr (release v0.6.1)
+RCraft runs R only as a separate program in a Web Worker and is not linked to it.
+RCraft is not made or endorsed by the R Foundation, Posit or the webR project.
+
+Packages. Only when you open the Packages window or say yes to an install, R in
+your browser fetches packages from webR's package site (https://repo.r-wasm.org)
+or an r-universe you typed. See docs/network.md in the RCraft source.
+
+Header helper. coi-serviceworker.js is a small MIT-licensed service worker by
+Guido Zuidhof and contributors (https://github.com/gzuidhof/coi-serviceworker,
+v0.1.7), unmodified, with its licence in coi-serviceworker.LICENSE. GitHub Pages
+cannot send the two headers (COOP and COEP) that let Stop interrupt R; this file
+adds them in your own browser. It sends nothing anywhere.
+
+Fonts. The window's fonts (Inter, Cascadia Mono) are compiled into the program,
+and the PDF writer's Noto fonts are in fonts/. All are under the SIL Open Font
+License 1.1; the text is in fonts/OFL.txt (Noto) and in the RCraft source
+(assets/fonts/inter/OFL.txt, assets/fonts/cascadia/OFL.txt).
+
+The site has no server, account, cookie or analytics. Your data stays in your
+browser tab.
